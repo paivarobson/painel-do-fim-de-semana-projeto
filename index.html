@@ -1513,19 +1513,37 @@
           status.textContent = "Enviando...";
           var data = {};
           new FormData(form).forEach(function (value, key) { data[key] = value; });
-          fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(data)
-          }).then(function (response) { return response.json(); })
-            .then(function (result) {
-              if (result && (result.success === true || result.success === "true")) {
-                status.textContent = "Recebido. Obrigado pela ajuda!";
-                if (window.painelTrack) window.painelTrack("feedback-form-enviado", { tipo: String(data.tipo || "").toLowerCase() });
-                form.reset();
-              } else {
-                status.textContent = "Não consegui enviar agora. Tente de novo em alguns minutos.";
-              }
+          function enviar(url, payload) {
+            return fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(payload)
+            }).then(function (response) { return response.json(); })
+              .then(function (result) {
+                if (result && (result.success === true || result.success === "true")) return true;
+                throw new Error("envio recusado");
+              });
+          }
+          function sucesso(contingencia) {
+            status.textContent = "Recebido. Obrigado pela ajuda!";
+            if (window.painelTrack) {
+              window.painelTrack("feedback-form-enviado", { tipo: String(data.tipo || "").toLowerCase() });
+              if (contingencia) window.painelTrack("feedback-form-contingencia", { tipo: String(data.tipo || "").toLowerCase() });
+            }
+            form.reset();
+          }
+          enviar("https://api.web3forms.com/submit", data)
+            .then(function () { sucesso(false); })
+            .catch(function () {
+              var reserva = {
+                tipo: data.tipo, onde: data.onde, card: data.card,
+                descricao: data.descricao, email: data.email,
+                _subject: "Feedback do Painel do fim de semana (contingencia)",
+                _template: "table", _captcha: "false",
+                contingencia: "Web3Forms falhou, enviado pelo FormSubmit"
+              };
+              return enviar("https://formsubmit.co/ajax/19215cb5dad7650aebfeefef9b36343f", reserva)
+                .then(function () { sucesso(true); });
             })
             .catch(function () {
               status.textContent = "Não consegui enviar agora. Confira a conexão e tente de novo.";
