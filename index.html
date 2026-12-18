@@ -93,6 +93,15 @@
       .day li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed var(--line); padding-top: 7px; }
       .day li span:first-child { color: var(--muted); }
       .day li span:last-child { font-weight: 700; text-align: right; }
+      .day.today { border: 2px solid var(--teal); }
+      .day.today h2 { justify-content: flex-start; }
+      .day.today h2 .temp { margin-left: auto; }
+      .today-badge {
+        background: var(--teal); color: #fff; border-radius: 999px;
+        font-size: .78rem; font-weight: 800; letter-spacing: .02em;
+        padding: 3px 10px; text-transform: uppercase;
+      }
+      @media (prefers-color-scheme: dark) { .today-badge { color: #04211e; } }
       .alert {
         grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line);
         border-radius: 16px; padding: 12px 16px; font-size: .95rem;
@@ -236,7 +245,7 @@
 
     <main class="wrap">
       <div class="strip" aria-label="Clima e maré do fim de semana">
-        <article class="day">
+        <article class="day" data-date="2026-12-18">
           <h2>Sexta, 18/12 <span class="temp">32° <small>/ 27°</small></span></h2>
           <ul>
             <li><span>Tempo</span><span>Pancadas pela manhã, 40% de chuva</span></li>
@@ -247,7 +256,7 @@
             <li><span>Maré alta</span><span>11h17 e 23h42</span></li>
           </ul>
         </article>
-        <article class="day">
+        <article class="day" data-date="2026-12-19">
           <h2>Sábado, 19/12 <span class="temp">32° <small>/ 27°</small></span></h2>
           <ul>
             <li><span>Tempo</span><span>Pancadas pela manhã, 40% de chuva</span></li>
@@ -258,7 +267,7 @@
             <li><span>Maré alta</span><span>12h18</span></li>
           </ul>
         </article>
-        <article class="day">
+        <article class="day" data-date="2026-12-20">
           <h2>Domingo, 20/12 <span class="temp">32° <small>/ 26°</small></span></h2>
           <ul>
             <li><span>Tempo</span><span>Pancadas pela manhã, 40% de chuva</span></li>
@@ -275,9 +284,9 @@
       <div class="filters" aria-label="Filtrar programação">
         <div class="row" role="group" aria-label="Filtros">
           <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">Tudo</button>
-          <button class="chip-btn" type="button" data-filter="sex" aria-pressed="false">Sexta</button>
-          <button class="chip-btn" type="button" data-filter="sab" aria-pressed="false">Sábado</button>
-          <button class="chip-btn" type="button" data-filter="dom" aria-pressed="false">Domingo</button>
+          <button class="chip-btn" type="button" data-filter="sex" data-date="2026-12-18" aria-pressed="false">Sexta</button>
+          <button class="chip-btn" type="button" data-filter="sab" data-date="2026-12-19" aria-pressed="false">Sábado</button>
+          <button class="chip-btn" type="button" data-filter="dom" data-date="2026-12-20" aria-pressed="false">Domingo</button>
           <button class="chip-btn" type="button" data-filter="aquiraz" aria-pressed="false">Só Aquiraz</button>
           <button class="chip-btn" type="button" data-filter="fortaleza" aria-pressed="false">Só Fortaleza</button>
           <button class="chip-btn" type="button" data-filter="gratis" aria-pressed="false">Grátis</button>
@@ -1142,6 +1151,46 @@
         var count = document.getElementById("count");
         var empty = document.getElementById("empty");
 
+        // Dia vigente no fuso do painel (Aquiraz/Fortaleza). Se hoje for um
+        // dos dias do fim de semana, ele já abre marcado; fora do período,
+        // abre em Tudo, como antes.
+        function todayInFortaleza() {
+          try {
+            var parts = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "America/Fortaleza",
+              year: "numeric", month: "2-digit", day: "2-digit"
+            }).formatToParts(new Date());
+            var map = {};
+            parts.forEach(function (part) { map[part.type] = part.value; });
+            return map.year + "-" + map.month + "-" + map.day;
+          } catch (error) {
+            var now = new Date();
+            var month = String(now.getMonth() + 1).padStart(2, "0");
+            var day = String(now.getDate()).padStart(2, "0");
+            return now.getFullYear() + "-" + month + "-" + day;
+          }
+        }
+
+        var today = todayInFortaleza();
+        var todayButton = buttons.filter(function (btn) {
+          return btn.getAttribute("data-date") === today;
+        })[0] || null;
+        var todayFilter = todayButton ? todayButton.getAttribute("data-filter") : null;
+
+        function markToday() {
+          if (!todayButton) return;
+          todayButton.textContent = todayButton.textContent.trim() + " · hoje";
+          todayButton.setAttribute("aria-label", todayButton.textContent.trim() + " (dia vigente)");
+          var dayCard = document.querySelector('.day[data-date="' + today + '"]');
+          if (!dayCard) return;
+          dayCard.classList.add("today");
+          var heading = dayCard.querySelector("h2");
+          var badge = document.createElement("span");
+          badge.className = "today-badge";
+          badge.textContent = "Hoje";
+          heading.insertBefore(badge, heading.querySelector(".temp"));
+        }
+
         function matches(card, filter) {
           if (filter === "all") return true;
           if (filter === "sex" || filter === "sab" || filter === "dom") {
@@ -1164,6 +1213,8 @@
           });
           if (filter === "comer") {
             count.textContent = visible === 1 ? "1 oferta de comida" : visible + " ofertas de comida";
+          } else if (filter === todayFilter) {
+            count.textContent = visible === 1 ? "1 opção para hoje" : visible + " opções para hoje";
           } else {
             count.textContent = visible === 1 ? "1 opção" : visible + " opções";
           }
@@ -1188,7 +1239,8 @@
           });
         });
 
-        apply("all");
+        markToday();
+        apply(todayFilter || "all");
 
         document.querySelectorAll(".card-feedback").forEach(function (group) {
           var groupButtons = Array.prototype.slice.call(group.querySelectorAll("button[data-feedback]"));
