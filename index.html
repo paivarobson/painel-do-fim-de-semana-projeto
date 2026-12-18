@@ -178,27 +178,33 @@
       }
       .empty.show { display: block; }
 
-      .feedback {
-        margin-top: 34px; background: var(--surface); border: 1px solid var(--line);
-        border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
-        display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+      .card-feedback {
+        border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px;
       }
-      .feedback h2 { font-size: 1.15rem; font-weight: 800; }
-      .feedback p { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
-      .feedback .choices { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
-      .feedback button {
+      .card-feedback.push { margin-top: auto; }
+      .card-feedback .prompt {
+        font-size: .88rem; font-weight: 700; color: var(--muted); margin: 0 0 8px;
+      }
+      .card-feedback .choices { display: flex; gap: 6px; flex-wrap: wrap; }
+      .card-feedback button {
         border: 1.5px solid var(--teal); background: transparent; color: var(--teal-strong);
-        border-radius: 12px; padding: 9px 18px; font-weight: 700;
+        border-radius: 999px; padding: 6px 13px; font-weight: 700; font-size: .88rem;
       }
-      .feedback button[aria-pressed="true"] { background: var(--teal); color: #fff; }
-      @media (prefers-color-scheme: dark) { .feedback button[aria-pressed="true"] { color: #04211e; } }
-      .feedback button.loved { border-color: var(--coral); color: var(--coral); display: inline-flex; align-items: center; gap: 7px; }
-      .feedback button.loved svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-      .feedback button.loved[aria-pressed="true"] { background: var(--coral); color: #fff; }
-      @media (prefers-color-scheme: dark) { .feedback button.loved[aria-pressed="true"] { color: #3a1408; } }
-      .feedback button:disabled { opacity: .65; cursor: default; }
-      .feedback .thanks { flex-basis: 100%; margin: 0; color: var(--teal-strong); font-weight: 700; }
-      .feedback .thanks[hidden] { display: none; }
+      .card-feedback button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .card-feedback button[aria-pressed="true"] { color: #04211e; } }
+      .card-feedback button.loved {
+        border-color: var(--coral); color: var(--coral);
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .card-feedback button.loved svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+      .card-feedback button.loved[aria-pressed="true"] { background: var(--coral); color: #fff; }
+      @media (prefers-color-scheme: dark) { .card-feedback button.loved[aria-pressed="true"] { color: #3a1408; } }
+      .card-feedback button:disabled { opacity: .55; cursor: default; }
+      .card-feedback button[aria-pressed="true"]:disabled { opacity: 1; }
+      .card-feedback .thanks {
+        margin: 8px 0 0; font-size: .88rem; font-weight: 700; color: var(--teal-strong);
+      }
+      .card-feedback .thanks[hidden] { display: none; }
 
       footer { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: .9rem; }
       footer ul { padding-left: 18px; display: grid; gap: 5px; }
@@ -211,8 +217,7 @@
         .grid, .routes, .strip { grid-template-columns: 1fr; }
         .hero img { height: 54vh; min-height: 340px; }
         .card .photo { height: 190px; }
-        .feedback .choices { margin-left: 0; width: 100%; }
-        .feedback button { padding: 9px 14px; }
+        .card-feedback button { padding: 6px 14px; }
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
@@ -305,6 +310,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://ricosurf.com.br/campeonato/circuito-aquiraz-de-bodyboarding-2026-arena-prainha-recebe-a-ultima-etapa-e-a-decisao-dos-campeoes-da-temporada" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Decisão do Circuito Aquiraz de Bodyboarding">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Decisão do Circuito Aquiraz de Bodyboarding" aria-label="Amei: Decisão do Circuito Aquiraz de Bodyboarding" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Decisão do Circuito Aquiraz de Bodyboarding" aria-label="Útil: Decisão do Circuito Aquiraz de Bodyboarding" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Decisão do Circuito Aquiraz de Bodyboarding" aria-label="Não útil: Decisão do Circuito Aquiraz de Bodyboarding" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -327,6 +341,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://viva.aquiraz.ce.gov.br/evento.php?slug=marcha-para-jesus" target="_blank" rel="noopener">Fonte</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Marcha para Jesus, com Gabriela Rocha">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Marcha para Jesus, com Gabriela Rocha" aria-label="Amei: Marcha para Jesus, com Gabriela Rocha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Marcha para Jesus, com Gabriela Rocha" aria-label="Útil: Marcha para Jesus, com Gabriela Rocha" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Marcha para Jesus, com Gabriela Rocha" aria-label="Não útil: Marcha para Jesus, com Gabriela Rocha" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -352,6 +375,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://gazetalitoranea.com.br/parque-arvorar-programacao-natal-aquiraz/" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://www.parquearvorar.com.br/" target="_blank" rel="noopener">Ingressos</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Parque Arvorar em clima de férias">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Parque Arvorar em clima de férias" aria-label="Amei: Parque Arvorar em clima de férias" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Parque Arvorar em clima de férias" aria-label="Útil: Parque Arvorar em clima de férias" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Parque Arvorar em clima de férias" aria-label="Não útil: Parque Arvorar em clima de férias" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -381,6 +413,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://jcce.com.br/nando-reis-e-bk-encerram-temporada-da-arena-fortaleza/" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Nando Reis na Arena Fortaleza">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Nando Reis na Arena Fortaleza" aria-label="Amei: Nando Reis na Arena Fortaleza" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Nando Reis na Arena Fortaleza" aria-label="Útil: Nando Reis na Arena Fortaleza" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Nando Reis na Arena Fortaleza" aria-label="Não útil: Nando Reis na Arena Fortaleza" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -405,6 +446,15 @@
                 <a href="https://jcce.com.br/expo-favela-innovation-ceara-acontece-nos-dias-18-e-19-de-dezembro-na-praia-de-iracema/" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://fortaleza.ce.gov.br/noticias/centro-cultural-belchior-realiza-programacao-gratuita-em-dezembro-com-performances-shows-e-atividades-formativas" target="_blank" rel="noopener">Belchior</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Sexta gratuita na Praia de Iracema">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Sexta gratuita na Praia de Iracema" aria-label="Amei: Sexta gratuita na Praia de Iracema" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Sexta gratuita na Praia de Iracema" aria-label="Útil: Sexta gratuita na Praia de Iracema" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Sexta gratuita na Praia de Iracema" aria-label="Não útil: Sexta gratuita na Praia de Iracema" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -426,6 +476,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Vem Passarinhar no Parque do Cocó">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Vem Passarinhar no Parque do Cocó" aria-label="Amei: Vem Passarinhar no Parque do Cocó" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Vem Passarinhar no Parque do Cocó" aria-label="Útil: Vem Passarinhar no Parque do Cocó" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Vem Passarinhar no Parque do Cocó" aria-label="Não útil: Vem Passarinhar no Parque do Cocó" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -450,6 +509,15 @@
                 <a href="https://www.agitandofortaleza.com.br/eventos/agenda-fortaleza-dezembro-2026" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://blogtudodenovo.com/natal-na-praca-portugal-tem-waldonys-e-coral-gratuitos-em-quatro-noites-de-dezembro/" target="_blank" rel="noopener">Praça Portugal</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Natal de Luz: Praça Portugal e Coral da Luz">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Natal de Luz: Praça Portugal e Coral da Luz" aria-label="Amei: Natal de Luz: Praça Portugal e Coral da Luz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Natal de Luz: Praça Portugal e Coral da Luz" aria-label="Útil: Natal de Luz: Praça Portugal e Coral da Luz" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Natal de Luz: Praça Portugal e Coral da Luz" aria-label="Não útil: Natal de Luz: Praça Portugal e Coral da Luz" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -471,6 +539,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Concerto de Natal da Camerata da UFC">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Concerto de Natal da Camerata da UFC" aria-label="Amei: Concerto de Natal da Camerata da UFC" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Concerto de Natal da Camerata da UFC" aria-label="Útil: Concerto de Natal da Camerata da UFC" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Concerto de Natal da Camerata da UFC" aria-label="Não útil: Concerto de Natal da Camerata da UFC" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -491,6 +568,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: CAIXA de Natal, com Zélia Duncan">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="CAIXA de Natal, com Zélia Duncan" aria-label="Amei: CAIXA de Natal, com Zélia Duncan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="CAIXA de Natal, com Zélia Duncan" aria-label="Útil: CAIXA de Natal, com Zélia Duncan" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="CAIXA de Natal, com Zélia Duncan" aria-label="Não útil: CAIXA de Natal, com Zélia Duncan" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -514,6 +600,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://fortal.com.br/agenda-de-dezembro-em-fortaleza-reune-festivais-gratuitos-grandes-turnes-e-festas-de-reveillon/" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Gloria Groove e Banda Malta">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Gloria Groove e Banda Malta" aria-label="Amei: Gloria Groove e Banda Malta" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Gloria Groove e Banda Malta" aria-label="Útil: Gloria Groove e Banda Malta" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Gloria Groove e Banda Malta" aria-label="Não útil: Gloria Groove e Banda Malta" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -536,6 +631,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://corrivus.com.br/ceara/fortaleza/dragao-do-mar-tem-shows-cinema-e-atracoes-gratuitas-em-fortaleza-de-15-a-20-de-dezembro" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Feira Fuxico no Dragão do Mar">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Feira Fuxico no Dragão do Mar" aria-label="Amei: Feira Fuxico no Dragão do Mar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Feira Fuxico no Dragão do Mar" aria-label="Útil: Feira Fuxico no Dragão do Mar" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Feira Fuxico no Dragão do Mar" aria-label="Não útil: Feira Fuxico no Dragão do Mar" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -556,6 +660,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Feira de Trocas na KUYA">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Feira de Trocas na KUYA" aria-label="Amei: Feira de Trocas na KUYA" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Feira de Trocas na KUYA" aria-label="Útil: Feira de Trocas na KUYA" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Feira de Trocas na KUYA" aria-label="Não útil: Feira de Trocas na KUYA" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -578,6 +691,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Estação Férias na Estação das Artes">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Estação Férias na Estação das Artes" aria-label="Amei: Estação Férias na Estação das Artes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Estação Férias na Estação das Artes" aria-label="Útil: Estação Férias na Estação das Artes" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Estação Férias na Estação das Artes" aria-label="Não útil: Estação Férias na Estação das Artes" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -598,6 +720,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.agitandofortaleza.com.br/eventos/agenda-fortaleza-dezembro-2026" target="_blank" rel="noopener">Fonte</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: BK' na Arena Fortaleza">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="BK' na Arena Fortaleza" aria-label="Amei: BK' na Arena Fortaleza" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="BK' na Arena Fortaleza" aria-label="Útil: BK' na Arena Fortaleza" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="BK' na Arena Fortaleza" aria-label="Não útil: BK' na Arena Fortaleza" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -631,6 +762,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.barato.com.br/en/fortaleza/escolher-um-so-sabor-vai-ser-dificil-pizza-grande-de-r8490-por-apenas-r4499-na-dominos-riomar-d832b74f34" target="_blank" rel="noopener">Ver oferta</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Domino's RioMar, pizza grande">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Domino's RioMar, pizza grande" aria-label="Amei: Domino's RioMar, pizza grande" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Domino's RioMar, pizza grande" aria-label="Útil: Domino's RioMar, pizza grande" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Domino's RioMar, pizza grande" aria-label="Não útil: Domino's RioMar, pizza grande" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -656,6 +796,15 @@
                 <a href="https://primeira.app/restaurante/cabana-del-primo-riomar-papicu" target="_blank" rel="noopener">Reservar</a>
                 <a href="https://saboresdacidade.com/2026/05/12/primeira-fortaleza-conheca-o-aplicativo-que-garante-50-de-desconto-no-valor-das-comidas/" target="_blank" rel="noopener">Como funciona</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Cabaña del Primo RioMar">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Cabaña del Primo RioMar" aria-label="Amei: Cabaña del Primo RioMar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Cabaña del Primo RioMar" aria-label="Útil: Cabaña del Primo RioMar" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Cabaña del Primo RioMar" aria-label="Não útil: Cabaña del Primo RioMar" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -680,6 +829,15 @@
                 <a href="https://www.instagram.com/p/Dg74eazESye/" target="_blank" rel="noopener">Agenda</a>
                 <a href="https://www.instagram.com/p/DgpjWGkBgYj/" target="_blank" rel="noopener">Rodízio</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Floresta Garden, na Aldeota">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Floresta Garden, na Aldeota" aria-label="Amei: Floresta Garden, na Aldeota" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Floresta Garden, na Aldeota" aria-label="Útil: Floresta Garden, na Aldeota" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Floresta Garden, na Aldeota" aria-label="Não útil: Floresta Garden, na Aldeota" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -700,6 +858,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.instagram.com/reel/Dg8fGG_RcJo/" target="_blank" rel="noopener">Cartaz</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: The Bar Pub, sábado de rock nacional">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="The Bar Pub, sábado de rock nacional" aria-label="Amei: The Bar Pub, sábado de rock nacional" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="The Bar Pub, sábado de rock nacional" aria-label="Útil: The Bar Pub, sábado de rock nacional" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="The Bar Pub, sábado de rock nacional" aria-label="Não útil: The Bar Pub, sábado de rock nacional" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -725,6 +892,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.barato.com.br/en/fortaleza/outback-riomar-burger" target="_blank" rel="noopener">Ver oferta</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Outback RioMar, dois burgers">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Outback RioMar, dois burgers" aria-label="Amei: Outback RioMar, dois burgers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Outback RioMar, dois burgers" aria-label="Útil: Outback RioMar, dois burgers" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Outback RioMar, dois burgers" aria-label="Não útil: Outback RioMar, dois burgers" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -748,6 +924,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.barato.com.br/en/fortaleza/a-sua-casa-de-praia-na-cidade-1-entrada-1-pizza-salgada-grande-de-r7680-por-r5490-na-nalu-pizzas-dd37b34030" target="_blank" rel="noopener">Ver oferta</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Nalu Pizzas, no Cocó">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Nalu Pizzas, no Cocó" aria-label="Amei: Nalu Pizzas, no Cocó" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Nalu Pizzas, no Cocó" aria-label="Útil: Nalu Pizzas, no Cocó" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Nalu Pizzas, no Cocó" aria-label="Não útil: Nalu Pizzas, no Cocó" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -769,6 +954,15 @@
               <div class="actions">
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.barato.com.br/en/fortaleza/rodizio-camarao-peixe-carne-sobremesas-e-buffet-a-vontade-de-ate-r10980-por-apenas-r8990-no-coco-bambu-sul-d831ba433b" target="_blank" rel="noopener">Ver oferta</a>
+              </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Coco Bambu Sul, rodízio no almoço">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Coco Bambu Sul, rodízio no almoço" aria-label="Amei: Coco Bambu Sul, rodízio no almoço" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Coco Bambu Sul, rodízio no almoço" aria-label="Útil: Coco Bambu Sul, rodízio no almoço" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Coco Bambu Sul, rodízio no almoço" aria-label="Não útil: Coco Bambu Sul, rodízio no almoço" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
               </div>
             </div>
           </article>
@@ -792,6 +986,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://jornalmetropolitanorio.com.br/burger-king-lanca-calendario-natalino-no-app-com-ofertas-diarias-exclusivas-e-parceria-inedita-com-a-instax/" target="_blank" rel="noopener">Fonte</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Burger King pelo aplicativo">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Burger King pelo aplicativo" aria-label="Amei: Burger King pelo aplicativo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Burger King pelo aplicativo" aria-label="Útil: Burger King pelo aplicativo" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Burger King pelo aplicativo" aria-label="Não útil: Burger King pelo aplicativo" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -814,6 +1017,15 @@
                 <button class="toggle" type="button" aria-expanded="false">Detalhes</button>
                 <a href="https://www.barato.com.br/en/fortaleza/nbs-burger" target="_blank" rel="noopener">Ver oferta</a>
               </div>
+              <div class="card-feedback" role="group" aria-label="Avaliar esta opção: NBS Burger, hambúrguer no sábado">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="NBS Burger, hambúrguer no sábado" aria-label="Amei: NBS Burger, hambúrguer no sábado" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="NBS Burger, hambúrguer no sábado" aria-label="Útil: NBS Burger, hambúrguer no sábado" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="NBS Burger, hambúrguer no sábado" aria-label="Não útil: NBS Burger, hambúrguer no sábado" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -826,6 +1038,15 @@
               <p class="when">Sexta e sábado das 18h às 22h30; domingo das 18h às 22h30 na listagem conferida</p>
               <p class="where">Av. Treze de Setembro, 1069, Aquiraz</p>
               <p>Pizza e calzone perto de casa, sem ir a Fortaleza. Sem promoção conferida nesta rodada.</p>
+              <div class="card-feedback push" role="group" aria-label="Avaliar esta opção: Gianni Pizza Italiana">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="Gianni Pizza Italiana" aria-label="Amei: Gianni Pizza Italiana" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="Gianni Pizza Italiana" aria-label="Útil: Gianni Pizza Italiana" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="Gianni Pizza Italiana" aria-label="Não útil: Gianni Pizza Italiana" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
 
@@ -838,6 +1059,15 @@
               <p class="when">Sexta e sábado das 18h às 23h; domingo das 18h às 23h na listagem conferida</p>
               <p class="where">Rua Tiburcio Targino, 875, Aquiraz</p>
               <p>Pizzas, hambúrgueres e steak perto de casa. Sem promoção conferida nesta rodada.</p>
+              <div class="card-feedback push" role="group" aria-label="Avaliar esta opção: RanchSaloon Pizzaria e Steak House">
+                <p class="prompt">Esta opção foi útil para você?</p>
+                <div class="choices">
+                  <button type="button" class="loved" data-feedback="amei" data-analytics-event="feedback-card-amei" data-analytics-label="RanchSaloon Pizzaria e Steak House" aria-label="Amei: RanchSaloon Pizzaria e Steak House" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei</button>
+                  <button type="button" data-feedback="util" data-analytics-event="feedback-card-util" data-analytics-label="RanchSaloon Pizzaria e Steak House" aria-label="Útil: RanchSaloon Pizzaria e Steak House" aria-pressed="false">Útil</button>
+                  <button type="button" data-feedback="nao-util" data-analytics-event="feedback-card-nao-util" data-analytics-label="RanchSaloon Pizzaria e Steak House" aria-label="Não útil: RanchSaloon Pizzaria e Steak House" aria-pressed="false">Não útil</button>
+                </div>
+                <p class="thanks" hidden></p>
+              </div>
             </div>
           </article>
         </div>
@@ -879,21 +1109,9 @@
         </div>
       </section>
 
-      <section class="feedback" aria-labelledby="feedback-titulo" data-analytics-section="feedback">
-        <div>
-          <h2 id="feedback-titulo">Este painel foi útil para decidir o fim de semana?</h2>
-          <p>Sua resposta entra só na contagem geral, sem nome e sem texto.</p>
-        </div>
-        <div class="choices">
-          <button type="button" class="loved" id="feedback-amei" data-analytics-event="feedback-amei" data-analytics-label="amei" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei, foi além</button>
-          <button type="button" id="feedback-util" data-analytics-event="feedback-util" data-analytics-label="util" aria-pressed="false">Foi útil</button>
-          <button type="button" id="feedback-nao-util" data-analytics-event="feedback-nao-util" data-analytics-label="nao-util" aria-pressed="false">Não foi útil</button>
-        </div>
-        <p class="thanks" id="feedback-thanks" hidden>Obrigado pela resposta.</p>
-      </section>
 
       <footer>
-        <p>Contagem anônima de visitas e cliques, sem cookie e sem identificar você.</p>
+        <p>Contagem anônima de visitas, cliques e avaliações de cada card, sem cookie e sem identificar você.</p>
         <p>Programação conferida em 17/12/2026 e ofertas de comida em 18/12/2026 de manhã. Horários, lotação e regras de cupom podem mudar: confirme no canal oficial antes de sair.</p>
         <ul>
           <li><a href="https://viva.aquiraz.ce.gov.br/evento.php?slug=marcha-para-jesus" target="_blank" rel="noopener">Viva Aquiraz: Marcha para Jesus</a></li>
@@ -972,26 +1190,25 @@
 
         apply("all");
 
-        var feedbackButtons = [
-          document.getElementById("feedback-amei"),
-          document.getElementById("feedback-util"),
-          document.getElementById("feedback-nao-util")
-        ];
-        var thanks = document.getElementById("feedback-thanks");
-        feedbackButtons.forEach(function (btn) {
-          if (!btn) return;
-          btn.addEventListener("click", function () {
-            feedbackButtons.forEach(function (other) {
-              if (!other) return;
-              other.disabled = true;
-              other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        document.querySelectorAll(".card-feedback").forEach(function (group) {
+          var groupButtons = Array.prototype.slice.call(group.querySelectorAll("button[data-feedback]"));
+          var groupThanks = group.querySelector(".thanks");
+          groupButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              groupButtons.forEach(function (other) {
+                other.disabled = true;
+                other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+              });
+              if (groupThanks) {
+                var choice = btn.getAttribute("data-feedback");
+                groupThanks.textContent = choice === "amei"
+                  ? "Que bom que amou! Obrigado."
+                  : choice === "util"
+                    ? "Obrigado pela resposta."
+                    : "Obrigado por avisar.";
+                groupThanks.hidden = false;
+              }
             });
-            if (thanks) {
-              thanks.textContent = btn.id === "feedback-amei"
-                ? "Que bom que amou! Obrigado pela resposta."
-                : "Obrigado pela resposta.";
-              thanks.hidden = false;
-            }
           });
         });
       })();
