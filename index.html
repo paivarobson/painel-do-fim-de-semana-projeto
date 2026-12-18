@@ -168,20 +168,36 @@
       .day .toggle { margin-top: 12px; }
       .card .actions { margin-top: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 6px; }
       .toggle {
-        display: inline-flex; align-items: center; gap: 7px;
+        display: inline-flex; align-items: center; gap: 5px;
         background: transparent; color: var(--teal-strong);
         border: 1.5px solid var(--teal); border-radius: 999px;
-        padding: 5px 14px 5px 7px; font-weight: 700; font-size: .9rem;
+        padding: 5px 10px 5px 14px; font-weight: 700; font-size: .9rem;
       }
       .toggle:hover { background: var(--surface-2); }
       .toggle:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-      .toggle .info {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 20px; height: 20px; border-radius: 50%; flex: none;
-        border: 1.5px solid currentColor;
-        font-family: Georgia, "Times New Roman", serif;
-        font-style: italic; font-weight: 700; font-size: .85rem; line-height: 1;
+      .toggle .chevron {
+        width: 20px; height: 20px; flex: none;
+        transition: transform .25s ease;
       }
+      .toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+      .toggle.icon-only {
+        display: flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; min-height: 44px; padding: 0;
+        border-radius: 50%; margin-left: auto;
+        background: var(--teal); border-color: var(--teal); color: #fff;
+      }
+      .toggle.icon-only:hover { background: var(--teal-strong); }
+      .toggle.icon-only .chevron { width: 24px; height: 24px; }
+      @media (prefers-color-scheme: dark) {
+        .toggle.icon-only { color: #04211e; }
+        .toggle.icon-only:hover { background: var(--teal-strong); }
+      }
+      .note-box .toggle, .food-note .toggle { margin-top: 12px; }
+      @keyframes more-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+      }
+      .more.open { animation: more-in .25s ease; }
       .card .actions a { padding: 8px 2px; }
 
       /* Roteiros */
@@ -238,7 +254,11 @@
         .card .photo { height: 190px; }
         .card-feedback button { padding: 6px 14px; }
       }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .toggle .chevron { transition: none; }
+        .more.open { animation: none; }
+      }
     </style>
   </head>
   <body>
@@ -271,7 +291,7 @@
               <li><span>Chuva</span><span>Pouca, cerca de 0,5 mm. Capa leve para a noite</span></li>
             </ul>
           </div>
-          <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Clima de sexta"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Clima de sexta" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </article>
         <article class="day" data-date="2026-12-19">
           <h2>Sábado, 19/12 <span class="temp">32° <small>/ 27°</small></span></h2>
@@ -289,7 +309,7 @@
               <li><span>Chuva</span><span>Pouca, cerca de 0,5 mm. Capa leve para a noite</span></li>
             </ul>
           </div>
-          <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Clima de sábado"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Clima de sábado" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </article>
         <article class="day" data-date="2026-12-20">
           <h2>Domingo, 20/12 <span class="temp">32° <small>/ 26°</small></span></h2>
@@ -306,7 +326,7 @@
               <li><span>UV</span><span>Extremo: protetor, chapéu e água</span></li>
             </ul>
           </div>
-          <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Clima de domingo"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Clima de domingo" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </article>
       </div>
 
@@ -345,7 +365,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://ricosurf.com.br/campeonato/circuito-aquiraz-de-bodyboarding-2026-arena-prainha-recebe-a-ultima-etapa-e-a-decisao-dos-campeoes-da-temporada" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Decisão do Circuito Aquiraz de Bodyboarding">
@@ -376,7 +396,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://viva.aquiraz.ce.gov.br/evento.php?slug=marcha-para-jesus" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Marcha para Jesus, com Gabriela Rocha">
@@ -408,7 +428,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://gazetalitoranea.com.br/parque-arvorar-programacao-natal-aquiraz/" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://www.parquearvorar.com.br/" target="_blank" rel="noopener">Ingressos</a>
               </div>
@@ -445,7 +465,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://jcce.com.br/nando-reis-e-bk-encerram-temporada-da-arena-fortaleza/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Nando Reis na Arena Fortaleza">
@@ -476,7 +496,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://jcce.com.br/expo-favela-innovation-ceara-acontece-nos-dias-18-e-19-de-dezembro-na-praia-de-iracema/" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://fortaleza.ce.gov.br/noticias/centro-cultural-belchior-realiza-programacao-gratuita-em-dezembro-com-performances-shows-e-atividades-formativas" target="_blank" rel="noopener">Belchior</a>
               </div>
@@ -507,7 +527,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Vem Passarinhar no Parque do Cocó">
@@ -537,7 +557,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.agitandofortaleza.com.br/eventos/agenda-fortaleza-dezembro-2026" target="_blank" rel="noopener">Fonte</a>
                 <a href="https://blogtudodenovo.com/natal-na-praca-portugal-tem-waldonys-e-coral-gratuitos-em-quatro-noites-de-dezembro/" target="_blank" rel="noopener">Praça Portugal</a>
               </div>
@@ -567,7 +587,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Concerto de Natal da Camerata da UFC">
@@ -596,7 +616,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: CAIXA de Natal, com Zélia Duncan">
@@ -626,7 +646,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://fortal.com.br/agenda-de-dezembro-em-fortaleza-reune-festivais-gratuitos-grandes-turnes-e-festas-de-reveillon/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Gloria Groove e Banda Malta">
@@ -656,7 +676,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://corrivus.com.br/ceara/fortaleza/dragao-do-mar-tem-shows-cinema-e-atracoes-gratuitas-em-fortaleza-de-15-a-20-de-dezembro" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Feira Fuxico no Dragão do Mar">
@@ -685,7 +705,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Feira de Trocas na KUYA">
@@ -714,7 +734,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://patiohype.com.br/roles-culturais-gratuitos-fortaleza-18-a-20-de-dezembro-2026/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Estação Férias na Estação das Artes">
@@ -743,7 +763,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.agitandofortaleza.com.br/eventos/agenda-fortaleza-dezembro-2026" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: BK' na Arena Fortaleza">
@@ -768,7 +788,7 @@
           <div class="more">
             <p>O domínio atual não é a antiga plataforma de compras coletivas. Os equivalentes de hoje neste painel são Barato Coletivo, Primeira Fortaleza, com 50% nas comidas por reserva no aplicativo, e os aplicativos das redes, como Burger King e Pizza Hut. <a href="https://tec8.com.br/peixe-urbano-e-confiavel/" target="_blank" rel="noopener">Fonte 1</a> · <a href="https://founderbrasil.com.br/noticia/que-fim-levou-o-peixe-urbano-site-que-era-referencia-das-compras-coletivas-no-brasil" target="_blank" rel="noopener">Fonte 2</a></p>
           </div>
-          <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Peixe Urbano"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Peixe Urbano" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="sub">Cupom se compra antes de sair. Bebida e taxa de serviço podem ficar fora.</p>
         <div class="grid">
@@ -789,7 +809,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.barato.com.br/en/fortaleza/escolher-um-so-sabor-vai-ser-dificil-pizza-grande-de-r8490-por-apenas-r4499-na-dominos-riomar-d832b74f34" target="_blank" rel="noopener">Ver oferta</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Domino's RioMar, pizza grande">
@@ -821,7 +841,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://primeira.app/restaurante/cabana-del-primo-riomar-papicu" target="_blank" rel="noopener">Reservar</a>
                 <a href="https://saboresdacidade.com/2026/05/12/primeira-fortaleza-conheca-o-aplicativo-que-garante-50-de-desconto-no-valor-das-comidas/" target="_blank" rel="noopener">Como funciona</a>
               </div>
@@ -853,7 +873,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.instagram.com/p/Dg74eazESye/" target="_blank" rel="noopener">Agenda</a>
                 <a href="https://www.instagram.com/p/DgpjWGkBgYj/" target="_blank" rel="noopener">Rodízio</a>
               </div>
@@ -883,7 +903,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.instagram.com/reel/Dg8fGG_RcJo/" target="_blank" rel="noopener">Cartaz</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: The Bar Pub, sábado de rock nacional">
@@ -915,7 +935,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.barato.com.br/en/fortaleza/outback-riomar-burger" target="_blank" rel="noopener">Ver oferta</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Outback RioMar, dois burgers">
@@ -946,7 +966,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.barato.com.br/en/fortaleza/a-sua-casa-de-praia-na-cidade-1-entrada-1-pizza-salgada-grande-de-r7680-por-r5490-na-nalu-pizzas-dd37b34030" target="_blank" rel="noopener">Ver oferta</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Nalu Pizzas, no Cocó">
@@ -976,7 +996,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.barato.com.br/en/fortaleza/rodizio-camarao-peixe-carne-sobremesas-e-buffet-a-vontade-de-ate-r10980-por-apenas-r8990-no-coco-bambu-sul-d831ba433b" target="_blank" rel="noopener">Ver oferta</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Coco Bambu Sul, rodízio no almoço">
@@ -1006,7 +1026,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://jornalmetropolitanorio.com.br/burger-king-lanca-calendario-natalino-no-app-com-ofertas-diarias-exclusivas-e-parceria-inedita-com-a-instax/" target="_blank" rel="noopener">Fonte</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: Burger King pelo aplicativo">
@@ -1036,7 +1056,7 @@
                 </ul>
               </div>
               <div class="actions">
-                <button class="toggle" type="button" aria-expanded="false"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+                <button class="toggle icon-only" type="button" aria-expanded="false" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <a href="https://www.barato.com.br/en/fortaleza/nbs-burger" target="_blank" rel="noopener">Ver oferta</a>
               </div>
               <div class="card-feedback" role="group" aria-label="Avaliar esta opção: NBS Burger, hambúrguer no sábado">
@@ -1095,7 +1115,7 @@
           <div class="more">
             <p>Saíram da lista as opções centradas em peixe e frutos do mar. Hard Rock Cafe do RioMar, lugar que vocês gostam para comemoração, teve a última oferta de cupom vencida em 30/10/2024: confira aplicativo e agenda da casa. Pizza Hut tinha pizza grande de R$ 69,90 divulgada só até 01/12/2026, já vencida. Espetinho de rua segue como preferência para jantar rápido voltando do trabalho, mas nenhum ponto com preço e horário foi conferido nesta rodada.</p>
           </div>
-          <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Fora da lista de comida"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Detalhes</span></button>
+          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Fora da lista de comida" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </section>
 
@@ -1138,7 +1158,7 @@
       <footer>
         <p>Contagem anônima de visitas, cliques e avaliações de cada card, sem cookie e sem identificar você.</p>
         <p>Horários, lotação e regras de cupom podem mudar: confirme no canal oficial antes de sair.</p>
-        <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Fontes"><span class="info" aria-hidden="true">i</span><span class="toggle-label">Fontes</span></button>
+        <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Fontes"><span class="toggle-label">Fontes</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="more">
         <ul>
           <li><a href="https://viva.aquiraz.ce.gov.br/evento.php?slug=marcha-para-jesus" target="_blank" rel="noopener">Viva Aquiraz: Marcha para Jesus</a></li>
@@ -1255,12 +1275,15 @@
           if (!more) return;
           if (!more.id) more.id = "detalhes-" + (index + 1);
           btn.setAttribute("aria-controls", more.id);
-          var label = btn.querySelector(".toggle-label");
-          var closedLabel = label ? label.textContent : "Detalhes";
+          var iconOnly = btn.classList.contains("icon-only");
           btn.addEventListener("click", function () {
             var open = more.classList.toggle("open");
             btn.setAttribute("aria-expanded", open ? "true" : "false");
-            if (label) label.textContent = open ? "Fechar" : closedLabel;
+            if (iconOnly) {
+              var text = open ? "Recolher detalhes" : "Expandir detalhes";
+              btn.setAttribute("aria-label", text);
+              btn.setAttribute("title", text);
+            }
           });
         });
 
