@@ -1,6 +1,6 @@
 # Medição anônima de acessos e cliques
 
-Preparado em 18/12/2026 para saber se o painel está sendo acessado e se está tendo valor, sem saber quem é a pessoa.
+Para saber se o painel está sendo acessado e se está tendo valor, sem saber quem é a pessoa.
 
 ## Escolha
 
@@ -37,7 +37,7 @@ Alternativas conferidas:
 
 ## Para ligar
 
-1. Criar conta gratuita no Umami Cloud, com o e-mail escolhido pelo dono do painel. Criar conta em serviço externo só com autorização dele.
+1. Criar conta gratuita no Umami Cloud, com o e-mail escolhido pelo dono do painel.
 2. Criar o site do painel e copiar o `websiteId`.
 3. Publicar `config.js` a partir de `config.example.js`, com o `websiteId` preenchido. Esse identificador é público, não é senha.
 4. Incluir no fim da página publicada, nesta ordem: `analytics/config.js` e `analytics/painel-analytics.js`.
