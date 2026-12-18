@@ -143,9 +143,6 @@
       .tag.warn { background: var(--coral); color: #fff; }
       .food-note { margin-top: 14px; color: var(--muted); font-size: .93rem; max-width: 72ch; }
       .food-note p { margin: 0 0 8px; }
-      .note-box { margin-top: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; font-size: .95rem; max-width: 78ch; }
-      .note-box > p { margin: 0 0 8px; }
-      .note-box strong { color: var(--coral); }
       .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
       .tags { display: flex; gap: 6px; flex-wrap: wrap; }
       .tag {
@@ -198,7 +195,6 @@
       .toggle.icon-only:active { background: var(--surface-2); color: var(--teal-strong); transform: scale(.92); }
       .toggle.icon-only[aria-expanded="true"] { background: var(--surface-2); color: var(--teal); }
       .toggle.icon-only .chevron { width: 20px; height: 20px; }
-      .note-box .toggle { margin-top: 2px; margin-bottom: -6px; }
       .food-note .toggle { margin-top: -2px; margin-left: -10px; margin-right: 0; }
       @keyframes more-in {
         from { opacity: 0; transform: translateY(-4px); }
@@ -792,13 +788,6 @@
       <section aria-labelledby="comer" data-analytics-section="onde-comer-com-desconto">
         <h2 id="comer">Onde comer com desconto</h2>
         <p class="sub">Carne, burger, pizza, calzone, shake e pub de rock. Sem peixe nem frutos do mar.</p>
-        <div class="note-box">
-          <p><strong>Peixe Urbano:</strong> não compre cupom por lá. A operação original encerrou em janeiro de 2021.</p>
-          <div class="more">
-            <p>O domínio atual não é a antiga plataforma de compras coletivas. Os equivalentes de hoje neste painel são Barato Coletivo, Primeira Fortaleza, com 50% nas comidas por reserva no aplicativo, e os aplicativos das redes, como Burger King e Pizza Hut. <a href="https://tec8.com.br/peixe-urbano-e-confiavel/" target="_blank" rel="noopener">Fonte 1</a> · <a href="https://founderbrasil.com.br/noticia/que-fim-levou-o-peixe-urbano-site-que-era-referencia-das-compras-coletivas-no-brasil" target="_blank" rel="noopener">Fonte 2</a></p>
-          </div>
-          <button class="toggle icon-only" type="button" aria-expanded="false" data-analytics-label="Peixe Urbano" aria-label="Expandir detalhes" title="Expandir detalhes"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
         <p class="sub">Cupom se compra antes de sair. Bebida e taxa de serviço podem ficar fora.</p>
         <div class="grid">
           <article class="card" data-day="sex sab dom" data-place="fortaleza" data-free="nao" data-food="sim">
@@ -1184,7 +1173,6 @@
           <li><a href="https://primeira.app/restaurante/cabana-del-primo-riomar-papicu" target="_blank" rel="noopener">Primeira Fortaleza: Cabaña del Primo RioMar</a></li>
           <li><a href="https://www.barato.com.br/en/fortaleza/rodizio-camarao-peixe-carne-sobremesas-e-buffet-a-vontade-de-ate-r10980-por-apenas-r8990-no-coco-bambu-sul-d831ba433b" target="_blank" rel="noopener">Barato Coletivo: Coco Bambu Sul, rodízio no almoço</a></li>
           <li><a href="https://www.barato.com.br/en/fortaleza/nbs-burger" target="_blank" rel="noopener">Barato Coletivo: NBS Burger</a></li>
-          <li><a href="https://tec8.com.br/peixe-urbano-e-confiavel/" target="_blank" rel="noopener">Peixe Urbano: operação encerrada em 2021</a></li>
           <li><a href="https://weather.com/br/ce/city/aquiraz/tenday" target="_blank" rel="noopener">Weather.com: previsão para Aquiraz</a></li>
           <li><a href="https://pt.thetidechart.com/br/ceara/aquiraz" target="_blank" rel="noopener">Tábua de marés de Aquiraz</a></li>
         </ul>
@@ -1279,7 +1267,7 @@
         });
 
         document.querySelectorAll(".toggle").forEach(function (btn, index) {
-          var host = btn.closest(".card, .day, .note-box, .food-note, footer");
+          var host = btn.closest(".card, .day, .food-note, footer");
           var more = host ? host.querySelector(".more") : null;
           if (!more) return;
           if (!more.id) more.id = "detalhes-" + (index + 1);
