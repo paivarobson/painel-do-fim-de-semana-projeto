@@ -244,6 +244,24 @@
       }
       .card-feedback .thanks[hidden] { display: none; }
 
+
+      .feedback-section { margin-top: 38px; }
+      .feedback-form { display: grid; gap: 12px; max-width: 560px; }
+      .feedback-form label { display: grid; gap: 5px; font-weight: 600; }
+      .feedback-form select, .feedback-form input, .feedback-form textarea {
+        font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+        border-radius: 10px; background: var(--card, transparent); color: inherit; width: 100%; box-sizing: border-box;
+      }
+      .feedback-form textarea { min-height: 110px; resize: vertical; }
+      .feedback-form .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
+      .feedback-form button[type="submit"] {
+        font: inherit; font-weight: 700; padding: 12px 18px; border: 0; border-radius: 999px;
+        background: var(--teal); color: #fff; cursor: pointer; justify-self: start;
+      }
+      .feedback-form button[type="submit"]:disabled { opacity: .6; cursor: default; }
+      .feedback-status { min-height: 1.4em; margin: 0; }
+      .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      footer .assinatura { font-weight: 600; color: inherit; }
       footer { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: .9rem; }
       footer ul { padding-left: 18px; display: grid; gap: 5px; }
       footer a { padding: 2px 0; display: inline-block; min-height: 1.6rem; }
@@ -1153,7 +1171,46 @@
       </section>
 
 
+      <section class="feedback-section" data-analytics-section="feedback">
+        <h2>Sugestões e correções</h2>
+        <p>Achou um erro, um horário mudado ou tem uma sugestão para o painel? Conta aqui. Vai só o que você escrever neste formulário, e o e-mail é opcional, só se quiser retorno.</p>
+        <form class="feedback-form" id="feedback-form" method="POST" action="https://formsubmit.co/19215cb5dad7650aebfeefef9b36343f">
+          <input type="hidden" name="_subject" value="Feedback do Painel do fim de semana">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <label class="honeypot" aria-hidden="true">Não preencha<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label>Tipo
+            <select name="tipo" required>
+              <option value="Sugestão">Sugestão</option>
+              <option value="Erro">Erro ou informação desatualizada</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </label>
+          <label>Onde
+            <select name="onde">
+              <option value="Painel em geral">Painel em geral</option>
+              <option value="Programas">Programas</option>
+              <option value="Onde comer com desconto">Onde comer com desconto</option>
+              <option value="Clima e maré">Clima e maré</option>
+              <option value="Roteiros">Roteiros</option>
+            </select>
+          </label>
+          <label>Card ou lugar, se for um específico <span class="hint">opcional</span>
+            <input type="text" name="card" maxlength="120" placeholder="Ex.: Marcha para Jesus">
+          </label>
+          <label>Descrição
+            <textarea name="descricao" required maxlength="2000" placeholder="Escreva sua sugestão ou o erro que encontrou"></textarea>
+          </label>
+          <label>Seu e-mail para retorno <span class="hint">opcional, só para responder você</span>
+            <input type="email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
+          </label>
+          <button type="submit">Enviar</button>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <footer>
+        <p class="assinatura">Feito por Robson Paiva. Programas e lugares perto de Aquiraz, conferidos com fonte. Sugestões e correções são bem-vindas.</p>
         <p>Contagem anônima de visitas, cliques e avaliações de cada card, sem cookie e sem identificar você.</p>
         <p>Horários, lotação e regras de cupom podem mudar: confirme no canal oficial antes de sair.</p>
         <button class="toggle" type="button" aria-expanded="false" data-analytics-label="Fontes"><span class="toggle-label">Fontes</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1441,6 +1498,40 @@
             observer.observe(section);
           });
         }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var form = document.getElementById("feedback-form");
+        if (!form) return;
+        var status = document.getElementById("feedback-status");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var button = form.querySelector("button[type='submit']");
+          button.disabled = true;
+          status.textContent = "Enviando...";
+          var data = {};
+          new FormData(form).forEach(function (value, key) { data[key] = value; });
+          fetch("https://formsubmit.co/ajax/19215cb5dad7650aebfeefef9b36343f", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data)
+          }).then(function (response) { return response.json(); })
+            .then(function (result) {
+              if (result && (result.success === true || result.success === "true")) {
+                status.textContent = "Recebido. Obrigado pela ajuda!";
+                if (window.painelTrack) window.painelTrack("feedback-form-enviado", { tipo: String(data.tipo || "").toLowerCase() });
+                form.reset();
+              } else {
+                status.textContent = "Não consegui enviar agora. Tente de novo em alguns minutos.";
+              }
+            })
+            .catch(function () {
+              status.textContent = "Não consegui enviar agora. Confira a conexão e tente de novo.";
+            })
+            .finally(function () { button.disabled = false; });
+        });
       })();
     </script>
   </body>
