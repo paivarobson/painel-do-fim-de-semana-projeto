@@ -192,6 +192,10 @@
       }
       .feedback button[aria-pressed="true"] { background: var(--teal); color: #fff; }
       @media (prefers-color-scheme: dark) { .feedback button[aria-pressed="true"] { color: #04211e; } }
+      .feedback button.loved { border-color: var(--coral); color: var(--coral); display: inline-flex; align-items: center; gap: 7px; }
+      .feedback button.loved svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+      .feedback button.loved[aria-pressed="true"] { background: var(--coral); color: #fff; }
+      @media (prefers-color-scheme: dark) { .feedback button.loved[aria-pressed="true"] { color: #3a1408; } }
       .feedback button:disabled { opacity: .65; cursor: default; }
       .feedback .thanks { flex-basis: 100%; margin: 0; color: var(--teal-strong); font-weight: 700; }
       .feedback .thanks[hidden] { display: none; }
@@ -207,6 +211,8 @@
         .grid, .routes, .strip { grid-template-columns: 1fr; }
         .hero img { height: 54vh; min-height: 340px; }
         .card .photo { height: 190px; }
+        .feedback .choices { margin-left: 0; width: 100%; }
+        .feedback button { padding: 9px 14px; }
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
@@ -879,6 +885,7 @@
           <p>Sua resposta entra só na contagem geral, sem nome e sem texto.</p>
         </div>
         <div class="choices">
+          <button type="button" class="loved" id="feedback-amei" data-analytics-event="feedback-amei" data-analytics-label="amei" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Amei, foi além</button>
           <button type="button" id="feedback-util" data-analytics-event="feedback-util" data-analytics-label="util" aria-pressed="false">Foi útil</button>
           <button type="button" id="feedback-nao-util" data-analytics-event="feedback-nao-util" data-analytics-label="nao-util" aria-pressed="false">Não foi útil</button>
         </div>
@@ -966,6 +973,7 @@
         apply("all");
 
         var feedbackButtons = [
+          document.getElementById("feedback-amei"),
           document.getElementById("feedback-util"),
           document.getElementById("feedback-nao-util")
         ];
@@ -978,7 +986,12 @@
               other.disabled = true;
               other.setAttribute("aria-pressed", other === btn ? "true" : "false");
             });
-            if (thanks) thanks.hidden = false;
+            if (thanks) {
+              thanks.textContent = btn.id === "feedback-amei"
+                ? "Que bom que amou! Obrigado pela resposta."
+                : "Obrigado pela resposta.";
+              thanks.hidden = false;
+            }
           });
         });
       })();
