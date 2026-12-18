@@ -6,7 +6,7 @@ Painel com programas perto de Aquiraz e em Fortaleza para o fim de semana de sex
 
 A versão oficial é a publicada: https://paivarobson.github.io/painel-do-fim-de-semana-projeto/
 
-Quem receber esse link abre a versão atual do painel, sem precisar de conta. Qualquer cópia de prévia ou rascunho em outra ferramenta é só apoio de edição, não é a versão para compartilhar.
+Quem receber esse link abre a versão atual do painel, sem precisar de conta. É esse o link para compartilhar.
 
 ## Como este painel é montado
 
