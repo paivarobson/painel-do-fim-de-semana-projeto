@@ -1174,11 +1174,11 @@
       <section class="feedback-section" data-analytics-section="feedback">
         <h2>Sugestões e correções</h2>
         <p>Achou um erro, um horário mudado ou tem uma sugestão para o painel? Conta aqui. Vai só o que você escrever neste formulário, e o e-mail é opcional, só se quiser retorno.</p>
-        <form class="feedback-form" id="feedback-form" method="POST" action="https://formsubmit.co/19215cb5dad7650aebfeefef9b36343f">
-          <input type="hidden" name="_subject" value="Feedback do Painel do fim de semana">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <label class="honeypot" aria-hidden="true">Não preencha<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+        <form class="feedback-form" id="feedback-form" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="710c7f83-bb14-490c-84bb-7251e8fa277c">
+          <input type="hidden" name="subject" value="Feedback do Painel do fim de semana">
+          <input type="hidden" name="from_name" value="Painel do fim de semana">
+          <label class="honeypot" aria-hidden="true">Não preencha<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
           <label>Tipo
             <select name="tipo" required>
               <option value="Sugestão">Sugestão</option>
@@ -1513,7 +1513,7 @@
           status.textContent = "Enviando...";
           var data = {};
           new FormData(form).forEach(function (value, key) { data[key] = value; });
-          fetch("https://formsubmit.co/ajax/19215cb5dad7650aebfeefef9b36343f", {
+          fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(data)
