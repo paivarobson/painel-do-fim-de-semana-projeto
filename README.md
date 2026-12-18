@@ -4,14 +4,14 @@ Painel com programas perto de Aquiraz e em Fortaleza para o fim de semana de sex
 
 ## Abrir o painel
 
-Versão atual publicada: https://muse.ai/s/painel-do-fim-de-semana-xzxa7bxdxwxdxoi9t/oJFFoBXgqVudwa1W-ritz46eodU01Nz-jYIAE_OMgcQ
+Versão atual publicada com medição anônima: https://paivarobson.github.io/painel-do-fim-de-semana-projeto/
 
-Quem receber esse link abre a versão atual do painel, sem precisar de conta no Muse.
+Quem receber esse link abre a versão atual do painel, sem precisar de conta. A contagem de visitas e cliques é anônima, sem cookie e sem identificar a pessoa.
 
 ## Arquivos
 
 - `index.html`: o painel completo em um único arquivo, pronto para abrir no navegador ou publicar em qualquer hospedagem estática.
-- `analytics/`: medição anônima de visitas, seções vistas, cliques e feedback, preparada para Umami Cloud e desligada até preencher o identificador público do site. Ver `analytics/README.md`.
+- `analytics/`: medição anônima de visitas, seções vistas, cliques e feedback pelo Umami Cloud. Ver `analytics/README.md`.
 
 ## Observações
 
