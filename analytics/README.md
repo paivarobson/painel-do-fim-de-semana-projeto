@@ -18,7 +18,8 @@ Alternativas conferidas:
 - Seções vistas, por `data-analytics-section`.
 - Cliques em botões e filtros, pelo texto curto do botão.
 - Cliques em links externos, por domínio de destino e nome curto do item, sem enviar a URL completa.
-- Feedback de valor, quando os botões forem adicionados: `feedback-util` e `feedback-nao-util`, sem texto livre.
+- Feedback por card: `feedback-card-amei`, `feedback-card-util` e `feedback-card-nao-util`, por título do card, sem texto livre.
+- Envio do formulário de sugestões: `feedback-form-enviado` por tipo, e `feedback-form-contingencia` quando o envio principal falha e a contingência é usada. Conteúdo e e-mail de quem escreve não são enviados à medição.
 
 ## O que não mede
 
